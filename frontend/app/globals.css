@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 38, 99%, 56%;       /* Dynamic generation will override these default HSL vars */
+  --secondary: 221, 39%, 11%;
+  --accent: 257, 45%, 52%;
+  --background: 0, 0%, 100%;
+  --text: 221, 39%, 11%;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--text));
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+@layer base {
+  button {
+    @apply transition-all duration-300 ease-in-out hover:scale-105 active:scale-95 text-white shadow-lg;
+  }
+}
